@@ -1,0 +1,43 @@
+import { expect, Locator, Page } from "@playwright/test";
+import { BasePage } from "./base.page";
+
+export class HomePage extends BasePage{
+    private readonly welcomeMessage: Locator;
+    private readonly actualWelcomeMsg: String;
+    private readonly dropDownBtn: Locator;
+    private readonly cockpitView: Locator;
+    private readonly customerDataView: Locator;
+    private readonly serviceView: Locator;
+
+    constructor(page: Page) {
+        super(page);
+        this.actualWelcomeMsg = "Willkommen Pratik Kakade";
+        this.welcomeMessage = page.locator(`//strong[contains(text(),"${this.actualWelcomeMsg}")]`);
+        //this.welcomeMessage = page.locator('//strong[contains(text(),"Willkommen Manisha")]');
+        this.dropDownBtn = page.locator('//div[@class="action view-menu"]/span');
+        // this.cockpitOption = page.locator('//div[@role="menu"]/div/div[text()="Cockpit"]');
+        // this.customerDataOption = page.locator('//div[@role="menu"]/div/div[text()="Customer Data"]');
+        // this.serviceOption = page.locator('//div[@role="menu"]/div/div[text()="Service"]');
+        //this.dropDownBtn = page.getByRole('button', { pressed: true }).filter({ hasText: '' });
+        this.cockpitView = page.getByRole('menuitem', { name: 'Cockpit' });
+        this.customerDataView = page.getByRole('menuitem', { name: 'Customer Data' });
+        this.serviceView = page.getByRole('menuitem', { name: 'Service' });
+
+    }
+    async verifyWelcomeMessage() {
+        console.log(`${this.welcomeMessage}`);
+        await expect(this.welcomeMessage).toBeVisible({timeout: 30000});
+    }
+    async clickDropDown() {
+        await this.dropDownBtn.click();
+    }
+    async clickCockpitView() {
+        await this.cockpitView.click();
+    }
+    async clickCustomerDataView() {
+        await this.customerDataView.click();
+    }
+    async clickServiceView() {
+        await this.serviceView.click();
+    }
+}
